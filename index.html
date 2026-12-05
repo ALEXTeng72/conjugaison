@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#2B2F8F"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="变位本"><title>变位本 · 法语动词速查</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF1FA;--paper:#FBFCFF;--ink:#2B2F8F;--txt:#1B1D33;--sub:#6A6E8E;--red:#D12F4B;--g1:rgba(70,90,190,.10);--g2:rgba(70,90,190,.26);--mar:#E58C9A;--line:rgba(27,29,51,.12);--hl:#FFE98A;--chip:#E3E8F7;--serif:"Fraunces",Georgia,"Songti SC","Noto Serif SC",serif;--sans:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101326;--paper:#171B33;--ink:#A3AAFF;--txt:#ECEEFB;--sub:#9097BC;--red:#FF7B8E;--g1:rgba(150,165,255,.08);--g2:rgba(150,165,255,.2);--mar:#7A3A4A;--line:rgba(236,238,251,.14);--hl:#5A4A10;--chip:#222747}}
+:root[data-theme="dark"]{--bg:#101326;--paper:#171B33;--ink:#A3AAFF;--txt:#ECEEFB;--sub:#9097BC;--red:#FF7B8E;--g1:rgba(150,165,255,.08);--g2:rgba(150,165,255,.2);--mar:#7A3A4A;--line:rgba(236,238,251,.14);--hl:#5A4A10;--chip:#222747}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 var(--sans)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 30px/1.2 var(--serif);margin:8px 0 2px;letter-spacing:.02em}
+.sub{color:var(--sub);font-size:14px;margin:0 0 16px}
+.search{width:100%;height:48px;padding:0 14px;border:0;border-bottom:2px solid var(--ink);background:var(--paper);border-radius:8px 8px 0 0;font-size:17px}
+.search::placeholder{color:var(--sub)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 6px;scrollbar-width:none}
+.chip{flex:none;padding:5px 13px;border-radius:16px;background:var(--chip);font-size:14px;color:var(--sub)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 4px;border-bottom:1px solid var(--line)}
+.row .vb{font:600 22px/1.2 var(--serif)}
+.row .zh{color:var(--sub);font-size:14px;margin-left:8px}
+.row .hint{display:block;color:var(--ink);font-size:13px}
+.tag{font-size:12px;padding:1px 8px;border-radius:6px;background:var(--chip);color:var(--sub);margin-left:6px;white-space:nowrap}
+.tag.r{color:var(--red)}
+.fav{margin-left:auto;font-size:20px;color:var(--sub);padding:4px 8px}
+.fav.on{color:var(--red)}
+.empty{padding:40px 8px;text-align:center;color:var(--sub)}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.bar button{padding:8px 10px;font-size:15px;color:var(--ink)}
+.big{font:600 46px/1.15 var(--serif);margin:4px 0 0}
+.meta{color:var(--sub);font-size:14px;margin:4px 0 12px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tab{flex:none;padding:10px 12px;font:400 15px var(--serif);color:var(--sub);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.tools{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;font-size:13px;color:var(--sub)}
+.tools .hide{padding:6px 12px;border-radius:14px;background:var(--chip);color:var(--ink);font-size:13px}
+.sheet{position:relative;background-color:var(--paper);background-image:linear-gradient(90deg,var(--g1) 1px,transparent 1px),linear-gradient(var(--g2) 1px,transparent 1px),linear-gradient(var(--g1) 1px,transparent 1px);background-size:56px 100%,100% 56px,100% 14px;background-position:0 0,0 -1px,0 -1px;border-radius:6px;border:1px solid var(--line);overflow:hidden}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:104px;width:2px;background:var(--mar)}
+.cr{display:flex;align-items:flex-end;width:100%;height:56px;padding:0 14px 8px 12px;text-align:left}
+.pn{width:92px;flex:none;color:var(--sub);font-size:14px;padding-bottom:3px}
+.fm{font:400 24px/1.2 var(--serif);padding-left:12px;transition:filter .15s}
+.fm .r{color:var(--red)}
+.fm .e{color:var(--ink);font-weight:600}
+.cr .sp{margin-left:auto;color:var(--sub);font-size:18px;padding-bottom:2px}
+.hid .fm:not(.show){filter:blur(9px)}
+.note{margin:14px 2px 0;padding:10px 14px;background:var(--hl);border-radius:6px;font-size:14px;color:var(--txt)}
+.lg{font-size:12px;color:var(--sub);margin:10px 2px 0}
+.lg .r{color:var(--red)}.lg .e{color:var(--ink);font-weight:600}
+.ex p{margin:10px 2px 0;font-size:14px;color:var(--sub)}.ex span{display:block;font:italic 400 17px/1.4 var(--serif);color:var(--txt)}
+@media (prefers-reduced-motion:reduce){.fm{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section id="vl">
+<h1>变位本</h1>
+<p class="sub">法语动词变位速查,支持输入变位形式反查</p>
+<input id="q" class="search" type="search" placeholder="输入动词、中文或变位形式,如 irons" autocomplete="off" aria-label="搜索动词">
+<div class="chips" id="chips" role="group" aria-label="筛选"></div>
+<div id="list"></div>
+</section>
+<section id="vd" hidden></section>
+</div>
+<script src="verbs-extra.js"></script>
+<script>
+var RAW="être|是|a|été|suis es est sommes êtes sont|ét|ser\navoir|有|a|eu|ai as a avons avez ont|av|aur\naller|去|e|allé|vais vas va allons allez vont|all|ir|aill|all\nfaire|做|a|fait|fais fais fait faisons faites font|fais|fer|fass|fass\ndire|说|a|dit|dis dis dit disons dites disent|dis|dir|diss|diss\npouvoir|能够|a|pu|peux peux peut pouvons pouvez peuvent|pouv|pourr|puiss|puiss\nvouloir|想要|a|voulu|veux veux veut voulons voulez veulent|voul|voudr|veuill|voul\nsavoir|知道|a|su|sais sais sait savons savez savent|sav|saur|sach|sach\ndevoir|必须|a|dû|dois dois doit devons devez doivent|dev||doiv|dev\nvenir|来|e|venu|viens viens vient venons venez viennent|ven|viendr|vienn|ven\nvoir|看见|a|vu|vois vois voit voyons voyez voient|voy|verr|voi|voy\nprendre|拿|a|pris|prends prends prend prenons prenez prennent|pren||prenn|pren\nmettre|放|a|mis|mets mets met mettons mettez mettent\npartir|出发|e|parti|pars pars part partons partez partent\nsortir|出去|e|sorti|sors sors sort sortons sortez sortent\ndormir|睡觉|a|dormi|dors dors dort dormons dormez dorment\nlire|读|a|lu|lis lis lit lisons lisez lisent|lis||lis|lis\nécrire|写|a|écrit|écris écris écrit écrivons écrivez écrivent|écriv||écriv|écriv\nconnaître|认识|a|connu|connais connais connaît connaissons connaissez connaissent|connaiss||connaiss|connaiss\ncroire|相信|a|cru|crois crois croit croyons croyez croient|croy||croi|croy\nboire|喝|a|bu|bois bois boit buvons buvez boivent|buv||boiv|buv\nouvrir|打开|a|ouvert|ouvre ouvres ouvre ouvrons ouvrez ouvrent\nrecevoir|收到|a|reçu|reçois reçois reçoit recevons recevez reçoivent|recev||reçoiv|recev\nvivre|生活|a|vécu|vis vis vit vivons vivez vivent\nparler|说话|a|parlé\naimer|喜欢|a|aimé\ndonner|给|a|donné\nregarder|看|a|regardé\nécouter|听|a|écouté\ntravailler|工作|a|travaillé\nhabiter|居住|a|habité\npenser|想|a|pensé\nétudier|学习|a|étudié\nmanger|吃|a|mangé|mange manges mange mangeons mangez mangent|mange/mang\ncommencer|开始|a|commencé|commence commences commence commençons commencez commencent|commenç/commenc\nappeler|叫|a|appelé|appelle appelles appelle appelons appelez appellent|appel|appeller|appell|appel\npayer|付钱|a|payé|paie paies paie payons payez paient|pay|paier|pai|pay\nacheter|买|a|acheté|achète achètes achète achetons achetez achètent|achet|achèter|achèt|achet\npréférer|更喜欢|a|préféré|préfère préfères préfère préférons préférez préfèrent|préfér||préfèr|préfér\nfinir|完成|a|fini||||||2\nchoisir|选择|a|choisi||||||2\nattendre|等待|a|attendu\nrépondre|回答|a|répondu\narriver|到达|e|arrivé\nrester|停留|e|resté\nentrer|进入|e|entré";
+var V=(RAW+(window.EXTRA?"\n"+EXTRA():"")).split("\n").map(function(l){var a=l.split("|");return{inf:a[0],zh:a[1],aux:a[2],pp:a[3],p:a[4]?a[4].split(" "):0,im:a[5],fu:a[6],sj:a[7],sn:a[8],g:a[9]}});
+var T=[["pres","présent","现在时"],["pc","passé composé","复合过去时"],["imp","imparfait","未完成过去时"],["pqp","plus-que-parfait","愈过去时"],["fut","futur simple","简单将来时"],["fa","futur antérieur","先将来时"],["cond","conditionnel présent","条件式现在时"],["cp","conditionnel passé","条件式过去时"],["subj","subjonctif présent","虚拟式现在时"],["sup","subjonctif passé","虚拟式过去时"],["imv","impératif","命令式"]];
+var NOTE={pres:"最常用的时态。-er 动词的词尾是 -e -es -e -ons -ez -ent。",pc:"助动词 avoir 或 être + 过去分词。用 être 时,过去分词要和主语的性数一致。",imp:"描述过去的背景、习惯、状态。词干取 nous 现在时去掉 -ons,再加 -ais -ais -ait -ions -iez -aient。",pqp:"助动词的未完成过去时 + 过去分词,表示过去的过去。",fut:"词干通常以 -r 结尾,词尾是 -ai -as -a -ons -ez -ont。",fa:"表示在将来某个时间点之前已完成的动作,常和 quand、dès que、après que 连用。",cond:"礼貌请求,或 si + 未完成过去时 → 条件式现在时。词干同简单将来时,词尾同未完成过去时。",cp:"对过去的假设和遗憾:si + 愈过去时 → 条件式过去时。助动词用条件式 avoir/être + 过去分词。",subj:"前面常加 que。触发词:il faut que、bien que、pour que、avant que、vouloir que。",sup:"表示在主句动作之前已完成的动作,触发词同虚拟式现在时。助动词用虚拟式 avoir/être + 过去分词。",imv:"只有 tu、nous、vous 三种。肯定句里 -er 动词的 tu 形式要去掉 s;否定命令用 ne … pas。"};
+var EX={pres:[["En ce moment, je prépare le TCF.","我现在正在准备 TCF。"],["Elle va au travail en bus.","她坐公交车去上班。"]],pc:[["Hier, nous sommes allés au marché.","昨天我们去了市场。"],["J’ai fini mon travail avant midi.","我中午前做完了工作。"]],imp:[["Quand j’étais enfant, nous habitions à Toronto.","我小时候我们住在多伦多。"],["Il pleuvait quand je suis sorti.","我出门的时候正在下雨。"]],pqp:[["Il avait déjà quitté le bureau quand je suis arrivé.","我到的时候他已经离开办公室了。"],["Elle m’a dit qu’elle avait oublié son sac.","她告诉我她忘了带包。"]],fut:[["Demain, je passerai l’examen.","明天我去考试。"],["Nous voyagerons en France l’été prochain.","明年夏天我们去法国旅行。"]],fa:[["Quand j’aurai fini mes études, je chercherai un emploi.","等我学业结束后,我会找工作。"],["Nous aurons terminé avant midi.","我们会在中午前完成。"]],cond:[["Je voudrais réserver une table.","我想订一张桌子。"],["Si j’avais plus de temps, je voyagerais davantage.","如果我有更多时间,我会多去旅行。"]],cp:[["Si j’avais su, je serais venu plus tôt.","早知道,我就早点来了。"],["À ta place, j’aurais accepté cette offre.","换作是你,我会接受这个提议。"]],subj:[["Il faut que tu fasses un effort.","你必须努力一下。"],["Bien que je sois fatigué, je continue.","虽然我很累,但我继续。"],["Pour que vous compreniez, je vais répéter.","为了让你们明白,我再说一遍。"]],sup:[["Je suis content que tu aies réussi.","你成功了,我很高兴。"],["Bien qu’il ait plu, nous sommes sortis.","虽然下过雨,我们还是出去了。"]],imv:[["Parle plus lentement, s’il te plaît.","请说慢一点。"],["Allons-y !","我们走吧!"],["Soyez à l’heure demain.","明天请准时。"]]};
+var PN=["je","tu","il / elle","nous","vous","ils / elles"];
+var E={er:["e","es","e","ons","ez","ent"],ir2:["is","is","it","issons","issez","issent"],ir:["s","s","t","ons","ez","ent"],re:["s","s","","ons","ez","ent"]};
+var IE=["ais","ais","ait","ions","iez","aient"],FE=["ai","as","a","ons","ez","ont"],SE=["e","es","e","ions","iez","ent"];
+var AX={a:{p:["ai","as","a","avons","avez","ont"],i:["avais","avais","avait","avions","aviez","avaient"],f:["aurai","auras","aura","aurons","aurez","auront"],c:["aurais","aurais","aurait","aurions","auriez","auraient"],s:["aie","aies","ait","ayons","ayez","aient"]},e:{p:["suis","es","est","sommes","êtes","sont"],i:["étais","étais","était","étions","étiez","étaient"],f:["serai","seras","sera","serons","serez","seront"],c:["serais","serais","serait","serions","seriez","seraient"],s:["sois","sois","soit","soyons","soyez","soient"]}};
+var SX={"être":["sois","sois","soit","soyons","soyez","soient"],"avoir":["aie","aies","ait","ayons","ayez","aient"]};
+var SF=["(e)","(e)","(e)","(e)s","(e)(s)","(e)s"];
+function gk(v){var n=v.inf;return n.slice(-2)==="er"?"er":v.g==="2"?"ir2":n.slice(-3)==="oir"||n.slice(-2)==="ir"?"ir":"re"}
+function root(v){return v.inf.slice(-3)==="oir"?v.inf.slice(0,-3):v.inf.slice(0,-2)}
+function dFut(v){var n=v.inf;return n.slice(-3)==="oir"?n.slice(0,-3)+"r":n.slice(-2)==="re"?n.slice(0,-1):n}
+function sp(f,e,x){if(f.slice(f.length-e.length)!==e)return[[f,"r"]];var s=f.slice(0,f.length-e.length);return[[s,s===x?"":"r"],[e,"e"]]}
+function cells(v,t){var k=gk(v),r=root(v),def=r+(v.g==="2"?"iss":""),fd=dFut(v),o=[],i,p,s;
+for(i=0;i<6;i++){
+if(t==="pres"){var f0=v.p?v.p[i]:r+E[k][i];if(!v.p&&i===3&&k==="er"){if(/ger$/.test(v.inf))f0=r+"eons";else if(/cer$/.test(v.inf))f0=r.slice(0,-1)+"çons"}p=sp(f0,E[k][i],r)}
+else if(t==="imp"){s=v.im?(v.im.indexOf("/")>0?v.im.split("/")[i>2&&i<5?1:0]:v.im):(/ger$/.test(v.inf)&&(i<3||i>4)?def+"e":/cer$/.test(v.inf)&&(i<3||i>4)?def.slice(0,-1)+"ç":def);p=sp(s+IE[i],IE[i],def)}
+else if(t==="fut"){p=sp((v.fu||fd)+FE[i],FE[i],fd)}
+else if(t==="cond"){p=sp((v.fu||fd)+IE[i],IE[i],fd)}
+else if(t==="subj"){if(SX[v.inf]){p=[[SX[v.inf][i],"r"]]}else{s=(i===3||i===4)?(v.sn||v.sj||def):(v.sj||def);p=sp(s+SE[i],SE[i],def)}}
+else if(t==="imv"){p=imv(v,i)}else{var a=AX[v.aux][{pc:"p",pqp:"i",fa:"f",cp:"c",sup:"s"}[t]][i];p=[[a,""],[" "+v.pp+(v.aux==="e"?SF[i]:""),"e"]]}
+o.push(p)}
+return o}
+function imv(v,i){if(i!==1&&i!==3&&i!==4)return null;var X={"être":["sois","soyons","soyez"],"avoir":["aie","ayons","ayez"],"savoir":["sache","sachons","sachez"],"vouloir":["veuille","veuillons","veuillez"]}[v.inf],j=i===1?0:i===3?1:2;if(X)return[[X[j],"r"]];var f=ptxt(cells(v,"pres")[i]);if(i===1&&(gk(v)==="er"||/^(ouvrir|offrir|découvrir|souffrir|accueillir)$/.test(v.inf)))f=f.slice(0,-1);return[[f,""]]}
+function elide(f){return/^[aeiouyhàâéèêîôûœ]/i.test(f)}
+function lab(i,f,t){var j=i===0&&elide(f)?"j’":PN[i];return(t==="subj"||t==="sup"?"que ":"")+j}
+function ptxt(p){return p.map(function(x){return x[0]}).join("")}
+function irr(v){return["pres","imp","fut"].some(function(t){return cells(v,t).some(function(p){return p.some(function(x){return x[1]==="r"})})})}
+var TS=window.TCF||[];V.forEach(function(v){v.irr=irr(v);v.tcf=TS.indexOf(v.inf)>=0});
+var fav=[],st={t:"pres",hid:false,flt:"tcf",cur:null};
+try{fav=JSON.parse(localStorage.getItem("cj:fav")||"[]")}catch(e){}
+function saveFav(){try{localStorage.setItem("cj:fav",JSON.stringify(fav))}catch(e){}}
+function norm(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/’/g,"'")}
+function idx(v){if(v.ix)return v.ix;v.ix=[];T.forEach(function(t){cells(v,t[0]).forEach(function(p,i){if(!p)return;var f=ptxt(p);f=f.replace(/\(e\)/g,"").replace(/\(s\)/g,"");v.ix.push([norm(f),t[2],PN[i]])})});return v.ix}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function glab(v){return gk(v)==="er"?"第一组":v.g==="2"?"第二组":"第三组"}
+var FL=[["tcf","TCF 高频"],["all","全部"],["fav","收藏"],["irr","不规则"],["er","-er"],["ir","-ir"],["re","-re"],["oir","-oir"]];
+function drawChips(){var c=document.getElementById("chips");c.innerHTML=FL.map(function(f){return'<button class="chip" data-f="'+f[0]+'" aria-pressed="'+(st.flt===f[0])+'">'+f[1]+"</button>"}).join("")}
+function ok(v){var f=st.flt;if(f==="all")return true;if(f==="tcf")return v.tcf;if(f==="fav")return fav.indexOf(v.inf)>=0;if(f==="irr")return v.irr;return v.inf.slice(-f.length)===f}
+function drawList(){var q=norm(document.getElementById("q").value.trim()),out=[];
+(st.flt==="tcf"&&!q?V.slice().sort(function(a,b){return TS.indexOf(a.inf)-TS.indexOf(b.inf)}):V).forEach(function(v){if(!q&&!ok(v))return;var hint="";
+if(q){var n=norm(v.inf),hit=n.indexOf(q)===0||v.zh.indexOf(q)>=0;
+if(!hit&&q.length>1){var m=idx(v).filter(function(x){return x[0]===q})[0];if(m){hit=true;hint=q+" 是 "+v.inf+" 的"+m[1]+" "+m[2]+" 形式"}}
+if(!hit)return}
+out.push('<button class="row" data-v="'+v.inf+'"><span><span class="vb">'+v.inf+'</span><span class="zh">'+v.zh+'</span><span class="tag">'+glab(v)+"</span>"+(v.irr?'<span class="tag r">不规则</span>':"")+(v.tcf&&st.flt!=="tcf"?'<span class="tag">TCF</span>':"")+(hint?'<span class="hint">'+esc(hint)+"</span>":"")+'</span><span class="fav'+(fav.indexOf(v.inf)>=0?" on":"")+'" data-s="'+v.inf+'" role="button" aria-label="收藏">'+(fav.indexOf(v.inf)>=0?"★":"☆")+"</span></button>")});
+document.getElementById("list").innerHTML=out.length?out.join(""):'<p class="empty">没有找到。试试输入动词原形,比如 aller,或者输入中文意思。</p>'}
+function say(txt){try{var u=new SpeechSynthesisUtterance(txt);u.lang="fr-FR";u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function strip(s){return s.replace(/\(e\)/g,"").replace(/\(s\)/g,"")}
+function drawDet(){var v=st.cur,ti=T.filter(function(t){return t[0]===st.t})[0],cs=cells(v,st.t),isF=fav.indexOf(v.inf)>=0;
+var rows=cs.map(function(p,i){if(!p)return"";var f=ptxt(p);return'<button class="cr" data-i="'+i+'"><span class="pn">'+lab(i,f,st.t)+'</span><span class="fm">'+p.map(function(x){return'<span class="'+x[1]+'">'+x[0]+"</span>"}).join("")+'</span><span class="sp" aria-hidden="true">♪</span></button>'}).join("");
+document.getElementById("vd").innerHTML='<div class="bar"><button data-a="back">← 返回</button><span><button data-a="sayv" aria-label="朗读原形">朗读</button><button data-a="fav" aria-label="收藏">'+(isF?"★ 已收藏":"☆ 收藏")+'</button></span></div><p class="big">'+v.inf+'</p><p class="meta">'+v.zh+" · 过去分词 "+v.pp+" · 助动词 "+(v.aux==="e"?"être":"avoir")+" · "+glab(v)+(v.irr?" · 不规则":"")+'</p><div class="tabs" role="tablist">'+T.map(function(t){return'<button class="tab" role="tab" data-t="'+t[0]+'" aria-selected="'+(t[0]===st.t)+'">'+t[1]+"</button>"}).join("")+'</div><div class="tools"><span>'+ti[2]+'</span><button class="hide" data-a="hide">'+(st.hid?"显示答案":"遮盖答案")+'</button></div><div class="sheet'+(st.hid?" hid":"")+'" id="sh">'+rows+'</div><p class="lg"><span class="r">红色</span>是不规则的词干,<span class="e">蓝色</span>是词尾。点一行可朗读。</p><p class="note">'+NOTE[st.t]+'</p><div class="ex">'+EX[st.t].map(function(x){return"<p><span>"+x[0]+"</span>"+x[1]+"</p>"}).join("")+"</div>"}
+function show(v){st.cur=V.filter(function(x){return x.inf===v})[0];document.getElementById("vl").hidden=true;document.getElementById("vd").hidden=false;drawDet();window.scrollTo(0,0)}
+function back(){document.getElementById("vd").hidden=true;document.getElementById("vl").hidden=false;drawList()}
+document.getElementById("q").addEventListener("input",drawList);
+document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;st.flt=b.dataset.f;drawChips();drawList()});
+document.getElementById("list").addEventListener("click",function(e){var s=e.target.closest("[data-s]");if(s){e.stopPropagation();var k=s.dataset.s,j=fav.indexOf(k);if(j>=0)fav.splice(j,1);else fav.push(k);saveFav();drawList();return}var r=e.target.closest(".row");if(r)show(r.dataset.v)});
+document.getElementById("vd").addEventListener("click",function(e){var a=e.target.closest("[data-a]"),t=e.target.closest("[data-t]"),c=e.target.closest(".cr");
+if(t){st.t=t.dataset.t;drawDet();return}
+if(a){var k=a.dataset.a;if(k==="back")back();else if(k==="hide"){st.hid=!st.hid;drawDet()}else if(k==="sayv")say(st.cur.inf);else if(k==="fav"){var j=fav.indexOf(st.cur.inf);if(j>=0)fav.splice(j,1);else fav.push(st.cur.inf);saveFav();drawDet()}return}
+if(c){c.querySelector(".fm").classList.add("show");var i=+c.dataset.i,p=cells(st.cur,st.t)[i],f=strip(ptxt(p)),l=lab(i,f,st.t).split(" /")[0];say(l+(l.slice(-1)==="’"?"":" ")+f)}});
+drawChips();drawList();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
